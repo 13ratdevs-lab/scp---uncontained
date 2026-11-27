@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://bbaxxhq5vcxgy"]
 
-[ext_resource type="PackedScene" uid="uid://d13wu7jfbstk7" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://cbo48mrhl41nw" path="res://Scenes/levels/light containment.tscn" id="1_8gbba"]
+[ext_resource type="Script" uid="uid://07p0cj2t4opw" path="res://scripts/main.gd" id="1_bo1nx"]
 
 [node name="Main" type="Node2D" unique_id=1414001213]
+script = ExtResource("1_bo1nx")
 
-[node name="Player" parent="." unique_id=2106888684 instance=ExtResource("1_jjgbg")]
-position = Vector2(121, 66)
+[node name="LevelRoot" parent="." unique_id=957635549 instance=ExtResource("1_8gbba")]

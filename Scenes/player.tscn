@@ -1,81 +1,287 @@
 [gd_scene format=3 uid="uid://d13wu7jfbstk7"]
 
-[ext_resource type="Texture2D" uid="uid://cy2oaepudjq22" path="res://assets/images/player/Clone I solo.png" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://btvt853a031wj" path="res://scripts/player.gd" id="1_cvnsp"]
-[ext_resource type="Texture2D" uid="uid://dutjchh23yeyf" path="res://assets/images/player/Swinging animation.png" id="2_6t5aa"]
+[ext_resource type="PackedScene" uid="uid://b232p6iya18sp" path="res://scripts/amnesiac_cloud.tscn" id="2_pu2lt"]
+[ext_resource type="Resource" uid="uid://bgpgul46dvpup" path="res://scripts/devoid_voicebox.tres" id="2_tx1dd"]
+[ext_resource type="AudioStream" uid="uid://b8t4hvgmmfnow" path="res://assets/audio/Walking Placeholder.wav" id="4_3smsa"]
+[ext_resource type="Texture2D" uid="uid://ctxgp2hut31xj" path="res://assets/images/player/WIP 939 combat animation-Sheet-sheet.png" id="4_7dp3o"]
+[ext_resource type="Texture2D" uid="uid://cjscrdfunhjt1" path="res://assets/images/player/939 Idle.png" id="4_ukyrk"]
+[ext_resource type="AudioStream" uid="uid://lsbcka6jqwvn" path="res://assets/audio/Claw Placeholder.mp3" id="4_vgqql"]
+[ext_resource type="AudioStream" uid="uid://cvqj1p0thm31s" path="res://assets/audio/Dog Growl Placeholder.wav" id="5_3smsa"]
+[ext_resource type="AudioStream" uid="uid://d1uknsollrh33" path="res://assets/audio/Pounce Placeholder.wav" id="6_8erm5"]
+[ext_resource type="Texture2D" uid="uid://b0ffxvgqf3bt8" path="res://assets/images/player/939 unpolished pounce.png" id="6_h4iuc"]
+[ext_resource type="AudioStream" uid="uid://cmbl1580m080c" path="res://assets/audio/Pounce Placeholder merged.wav" id="7_3smsa"]
+[ext_resource type="AudioStream" uid="uid://cf6022i032021" path="res://assets/audio/Ripping sound.wav" id="8_8erm5"]
+[ext_resource type="Texture2D" uid="uid://q2o4fg1q6kpn" path="res://assets/images/player/LarynxBaseline.png" id="9_f1ek2"]
+[ext_resource type="AudioStream" uid="uid://b5p7io82f6qe7" path="res://assets/audio/Amnesiac Cloud.wav" id="11_ukyrk"]
+[ext_resource type="Shader" uid="uid://yfnq7ancw1aj" path="res://Scenes/peripherial.gdshader" id="14_7dp3o"]
+[ext_resource type="Script" uid="uid://440skvsxrk1m" path="res://voiceline_dial.gd" id="15_fd4e3"]
+[ext_resource type="Shader" uid="uid://cw5kcy0u7wffp" path="res://Scenes/levels/light containment.gdshader" id="17_qqcod"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vgqql"]
-atlas = ExtResource("2_6t5aa")
-region = Rect2(0, 0, 48, 32)
+[sub_resource type="AtlasTexture" id="AtlasTexture_olqyp"]
+atlas = ExtResource("4_ukyrk")
+region = Rect2(0, 0, 62, 39)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fkybt"]
-atlas = ExtResource("2_6t5aa")
-region = Rect2(48, 32, 48, 32)
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4iuc"]
+atlas = ExtResource("4_7dp3o")
+region = Rect2(0, 0, 82, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_x3wgy"]
-atlas = ExtResource("2_6t5aa")
-region = Rect2(0, 64, 48, 32)
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd4e3"]
+atlas = ExtResource("4_7dp3o")
+region = Rect2(0, 64, 82, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3smsa"]
-atlas = ExtResource("1_4flbx")
-region = Rect2(0, 0, 32, 32)
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqcod"]
+atlas = ExtResource("4_7dp3o")
+region = Rect2(0, 128, 82, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_igrcy"]
+atlas = ExtResource("4_7dp3o")
+region = Rect2(0, 192, 82, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fs7ks"]
+atlas = ExtResource("4_ukyrk")
+region = Rect2(0, 0, 62, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6n3p"]
+atlas = ExtResource("6_h4iuc")
+region = Rect2(0, 0, 94, 59)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sxki6"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_vgqql")
+"texture": SubResource("AtlasTexture_olqyp")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_fkybt")
+"texture": SubResource("AtlasTexture_h4iuc")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_x3wgy")
+"texture": SubResource("AtlasTexture_fd4e3")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_3smsa")
+"texture": SubResource("AtlasTexture_qqcod")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_igrcy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_olqyp")
 }],
 "loop": 0,
 "name": &"Attack",
-"speed": 9.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_4flbx")
+"texture": SubResource("AtlasTexture_fs7ks")
 }],
 "loop": 1,
 "name": &"Idle",
 "speed": 5.0
 }, {
-"frames": [],
-"loop": 1,
-"name": &"walk down",
-"speed": 5.0
-}, {
-"frames": [],
-"loop": 1,
-"name": &"walk left",
-"speed": 5.0
-}, {
-"frames": [],
-"loop": 1,
-"name": &"walk right",
-"speed": 5.0
-}, {
-"frames": [],
-"loop": 1,
-"name": &"walk up",
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6n3p")
+}],
+"loop": 0,
+"name": &"Leap",
 "speed": 5.0
 }]
 
-[node name="Player" type="CharacterBody2D" unique_id=2106888684]
-scale = Vector2(4, 4)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8uy76"]
+radius = 14.0
+height = 38.0
+
+[sub_resource type="Gradient" id="Gradient_pu2lt"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sxki6"]
+gradient = SubResource("Gradient_pu2lt")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sxki6"]
+size = Vector2(25.083334, 26)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sxki6"]
+shader = ExtResource("14_7dp3o")
+shader_parameter/player_screen_pos = Vector2(0.5, 0.5)
+shader_parameter/radius_px = 260.0
+shader_parameter/edge_softness = 60.0
+shader_parameter/outside_dim = 0.45
+shader_parameter/outside_desaturate = 0.85
+shader_parameter/inside_desaturate = 0.0
+shader_parameter/blur_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_igrcy"]
+shader = ExtResource("17_qqcod")
+shader_parameter/dazed = 0.0
+shader_parameter/blur = 0.0
+
+[node name="Player" type="CharacterBody2D" unique_id=2106888684 groups=["Player"]]
+texture_filter = 1
+collision_mask = 4
 script = ExtResource("1_cvnsp")
+amnesiac_cloud_scene = ExtResource("2_pu2lt")
+devoid_voicebox = ExtResource("2_tx1dd")
+normal_peripheral_radius_px = 320.0
+hearing_peripheral_radius_px = 9000.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1316916029]
+position = Vector2(0, 2)
 sprite_frames = SubResource("SpriteFrames_sxki6")
 animation = &"Attack"
-frame = 3
+autoplay = "Idle"
+frame = 5
 frame_progress = 1.0
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=299562800]
+position = Vector2(-6, 3)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_8uy76")
+
+[node name="Peripherial" type="PointLight2D" parent="." unique_id=2054474105]
+scale = Vector2(3, 3)
+range_item_cull_mask = 3
+shadow_enabled = true
+shadow_filter = 2
+texture = SubResource("GradientTexture2D_sxki6")
+
+[node name="Swing" type="AudioStreamPlayer2D" parent="." unique_id=1646059086]
+stream = ExtResource("4_vgqql")
+pitch_scale = 1.7
+
+[node name="Walking" type="AudioStreamPlayer2D" parent="." unique_id=1261129679]
+stream = ExtResource("4_3smsa")
+volume_db = -25.0
+pitch_scale = 0.48
+max_polyphony = 5
+
+[node name="Charging Leap" type="AudioStreamPlayer2D" parent="." unique_id=1839120513]
+stream = ExtResource("5_3smsa")
+
+[node name="Pounce" type="AudioStreamPlayer2D" parent="." unique_id=632405704]
+stream = ExtResource("6_8erm5")
+volume_db = -10.947
+pitch_scale = 1.42
+
+[node name="Pounce Landing" type="AudioStreamPlayer2D" parent="." unique_id=994449237]
+stream = ExtResource("7_3smsa")
+
+[node name="Voiceline" type="AudioStreamPlayer2D" parent="." unique_id=1832320928]
+stream = ExtResource("8_8erm5")
+
+[node name="Amnesiac Cloud" type="AudioStreamPlayer2D" parent="." unique_id=859533958]
+stream = ExtResource("11_ukyrk")
+volume_db = 24.0
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=691966469]
+position = Vector2(9, 6)
+collision_layer = 0
+collision_mask = 2
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=577880015]
+position = Vector2(9.1875, -2.5000007)
+scale = Vector2(1.5, 1.5)
+shape = SubResource("RectangleShape2D_sxki6")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1543958276]
+zoom = Vector2(0.8, 0.8)
+
+[node name="VoiceboxHolder" type="CanvasLayer" parent="." unique_id=1526682100]
+
+[node name="VoiceboxRow" type="HBoxContainer" parent="VoiceboxHolder" unique_id=1103584682]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="VoiceboxHolder/VoiceboxRow" unique_id=543825487]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="VoiceboxHolder/VoiceboxRow/Panel" unique_id=2037393617]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("9_f1ek2")
+
+[node name="Panel2" type="Panel" parent="VoiceboxHolder/VoiceboxRow" unique_id=1565833801]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="VoiceboxHolder/VoiceboxRow/Panel2" unique_id=133554407]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("9_f1ek2")
+
+[node name="Panel3" type="Panel" parent="VoiceboxHolder/VoiceboxRow" unique_id=1721751814]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="VoiceboxHolder/VoiceboxRow/Panel3" unique_id=1676537114]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("9_f1ek2")
+
+[node name="Panel4" type="Panel" parent="VoiceboxHolder/VoiceboxRow" unique_id=334270273]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="VoiceboxHolder/VoiceboxRow/Panel4" unique_id=876108011]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("9_f1ek2")
+
+[node name="Panel5" type="Panel" parent="VoiceboxHolder/VoiceboxRow" unique_id=650000904]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="VoiceboxHolder/VoiceboxRow/Panel5" unique_id=1623082406]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("9_f1ek2")
+
+[node name="VoicelineDial" type="Control" parent="VoiceboxHolder" unique_id=562572176]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("15_fd4e3")
+
+[node name="PeripherialVision" type="CanvasLayer" parent="." unique_id=258950173]
+scale = Vector2(1.25, 1.25)
+transform = Transform2D(1.25, 0, 0, 1.25, 0, 0)
+
+[node name="ColorRect" type="ColorRect" parent="PeripherialVision" unique_id=2085446465]
+material = SubResource("ShaderMaterial_sxki6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DistortionFilter" type="CanvasLayer" parent="." unique_id=1481701658]
+layer = 15
+
+[node name="ColorRect" type="ColorRect" parent="DistortionFilter" unique_id=997434075]
+material = SubResource("ShaderMaterial_igrcy")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b8t4hvgmmfnow"
+path="res://.godot/imported/Walking Placeholder.wav-c848da5596c7221553fc05ab5426624a.sample"
+
+[deps]
+
+source_file="res://assets/audio/Walking Placeholder.wav"
+dest_files=["res://.godot/imported/Walking Placeholder.wav-c848da5596c7221553fc05ab5426624a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dutjchh23yeyf"
-path="res://.godot/imported/Swinging animation.png-33239f878847bda26f45e5eb1541935b.ctex"
+uid="uid://d3rrpygu68vvm"
+path="res://.godot/imported/D-Class Corpses.png-a8dbf31a60eaabf5e04693069ef1fdbf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/player/Swinging animation.png"
-dest_files=["res://.godot/imported/Swinging animation.png-33239f878847bda26f45e5eb1541935b.ctex"]
+source_file="res://assets/images/foundation/d-class/D-Class Corpses.png"
+dest_files=["res://.godot/imported/D-Class Corpses.png-a8dbf31a60eaabf5e04693069ef1fdbf.ctex"]
 
 [params]
 

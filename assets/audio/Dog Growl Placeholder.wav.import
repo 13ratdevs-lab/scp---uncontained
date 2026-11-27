@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cvqj1p0thm31s"
+path="res://.godot/imported/Dog Growl Placeholder.wav-0d74a7ead7cc12c9c2c893762ee5f16e.sample"
+
+[deps]
+
+source_file="res://assets/audio/Dog Growl Placeholder.wav"
+dest_files=["res://.godot/imported/Dog Growl Placeholder.wav-0d74a7ead7cc12c9c2c893762ee5f16e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

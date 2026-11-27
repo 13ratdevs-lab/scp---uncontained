@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://mtu32f0uym5n"]
+
+[ext_resource type="Script" uid="uid://bqj16gwnl23k0" path="res://Scenes/door.gd" id="1_p0e35"]
+[ext_resource type="Texture2D" uid="uid://bbpd5t3d31n0m" path="res://assets/images/Containment Zones/Basic Door.png" id="1_w6aom"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m7ri8"]
+size = Vector2(32.5, 4)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_m7ri8"]
+polygon = PackedVector2Array(-16, -2, -16, 2, 16, 2, 16, -2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w6aom"]
+size = Vector2(32, 34)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1194723138]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_p0e35")
+
+[node name="DoorMask" type="Control" parent="." unique_id=1659344426]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Sprite2D" type="Sprite2D" parent="DoorMask" unique_id=374588932]
+texture = ExtResource("1_w6aom")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=519498716]
+shape = SubResource("RectangleShape2D_m7ri8")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1431728004]
+occluder = SubResource("OccluderPolygon2D_m7ri8")
+
+[node name="InteractZone" type="Area2D" parent="." unique_id=565492832]
+collision_layer = 0
+collision_mask = 3
+
+[node name="OpenZone" type="CollisionShape2D" parent="InteractZone" unique_id=1010774899]
+shape = SubResource("RectangleShape2D_w6aom")

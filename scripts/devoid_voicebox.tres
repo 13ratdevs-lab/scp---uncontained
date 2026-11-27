@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="VoiceboxRow" format=3 uid="uid://bgpgul46dvpup"]
+
+[ext_resource type="Script" uid="uid://hj5eg4fr3tuq" path="res://scripts/Voicebox.gd" id="1_ashnt"]
+[ext_resource type="Texture2D" uid="uid://bcbfewxjqeodt" path="res://assets/images/player/DevoidLarynxBaseline.png" id="1_ix1tb"]
+[ext_resource type="AudioStream" uid="uid://blu5x3jh4vs7n" path="res://assets/audio/Temp empty voicebox sound.wav" id="3_hjbtw"]
+
+[resource]
+script = ExtResource("1_ashnt")
+voice_name = "Devoid Voicebox"
+icon = ExtResource("1_ix1tb")
+voicelines = Array[AudioStream]([ExtResource("3_hjbtw"), ExtResource("3_hjbtw")])
+metadata/_custom_type_script = "uid://hj5eg4fr3tuq"

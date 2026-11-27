@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b232p6iya18sp"]
+
+[ext_resource type="Script" uid="uid://cvejr3vhf6ija" path="res://scripts/amnesiac_cloud.gd" id="1_n5h4m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sxki6"]
+radius = 150.0
+
+[sub_resource type="Gradient" id="Gradient_8uy76"]
+offsets = PackedFloat32Array(0.2762431, 1)
+colors = PackedColorArray(0.039215688, 0, 0.039215688, 0.7058824, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_m7ri8"]
+gradient = SubResource("Gradient_8uy76")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.37179488, 0.8119658)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nw8fo"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 128.0
+spread = 180.0
+initial_velocity_min = 15.0
+initial_velocity_max = 45.0
+orbit_velocity_min = -0.09999991
+orbit_velocity_max = 0.1000001
+gravity = Vector3(0, 0, 0)
+damping_min = 20.0
+damping_max = 35.0
+scale_max = 2.5
+
+[node name="AmnesiacCloud" type="Area2D" unique_id=2085112065]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_n5h4m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=243856971]
+shape = SubResource("CircleShape2D_sxki6")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1453659908]
+amount = 35
+texture = SubResource("GradientTexture2D_m7ri8")
+process_material = SubResource("ParticleProcessMaterial_nw8fo")

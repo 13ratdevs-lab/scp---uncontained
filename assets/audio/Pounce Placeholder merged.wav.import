@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cmbl1580m080c"
+path="res://.godot/imported/Pounce Placeholder merged.wav-815f6a2084abc45c6e799b6ac2f39da9.sample"
+
+[deps]
+
+source_file="res://assets/audio/Pounce Placeholder merged.wav"
+dest_files=["res://.godot/imported/Pounce Placeholder merged.wav-815f6a2084abc45c6e799b6ac2f39da9.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

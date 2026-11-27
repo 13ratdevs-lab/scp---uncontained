@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://15pc65kx4svm"]
+
+[ext_resource type="Script" uid="uid://baq02w1743rjg" path="res://scripts/9mm_bullet.gd" id="1_yxane"]
+[ext_resource type="Texture2D" uid="uid://cydsceorcxgqi" path="res://assets/images/Enemy Spawned Objects/9mm Projectile.png" id="2_q2y20"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sxki6"]
+
+[node name="9mmBullet" type="Area2D" unique_id=602279990]
+collision_layer = 0
+collision_mask = 7
+script = ExtResource("1_yxane")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=397526574]
+shape = SubResource("RectangleShape2D_sxki6")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=1912428079]
+texture = ExtResource("2_q2y20")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy2oaepudjq22"
-path="res://.godot/imported/Clone I solo.png-1d225f6bb075e4bfdd8399618e630c3f.ctex"
+uid="uid://c364smi01wqs1"
+path="res://.godot/imported/Janitor Corpses.png-b28d5d2641feb7ac6ece2b43a37f3404.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/player/Clone I solo.png"
-dest_files=["res://.godot/imported/Clone I solo.png-1d225f6bb075e4bfdd8399618e630c3f.ctex"]
+source_file="res://assets/images/foundation/janitor/Janitor Corpses.png"
+dest_files=["res://.godot/imported/Janitor Corpses.png-b28d5d2641feb7ac6ece2b43a37f3404.ctex"]
 
 [params]
 
