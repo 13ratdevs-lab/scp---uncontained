@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bmcgqok2kmged" path="res://assets/images/player/939 combat animation-Sheet-sheet Updated.png" id="4_qqcod"]
 [ext_resource type="AudioStream" uid="uid://lsbcka6jqwvn" path="res://assets/audio/Claw Placeholder.mp3" id="4_vgqql"]
 [ext_resource type="AudioStream" uid="uid://cvqj1p0thm31s" path="res://assets/audio/Dog Growl Placeholder.wav" id="5_3smsa"]
+[ext_resource type="Texture2D" uid="uid://b2s6l0iqvcd4v" path="res://assets/images/player/939 Death.png" id="5_fs7ks"]
 [ext_resource type="Texture2D" uid="uid://ck11v0ycftbkb" path="res://assets/images/player/939 Idle updated.png" id="5_igrcy"]
 [ext_resource type="AudioStream" uid="uid://d1uknsollrh33" path="res://assets/audio/Pounce Placeholder.wav" id="6_8erm5"]
 [ext_resource type="Texture2D" uid="uid://b5jk6q06ow16v" path="res://assets/images/player/939 pounce updated.png" id="6_fs7ks"]
@@ -34,6 +35,26 @@ region = Rect2(0, 128, 80, 64)
 atlas = ExtResource("4_qqcod")
 region = Rect2(0, 192, 80, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_0gysh"]
+atlas = ExtResource("5_fs7ks")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfarp"]
+atlas = ExtResource("5_fs7ks")
+region = Rect2(0, 64, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6uwr"]
+atlas = ExtResource("5_fs7ks")
+region = Rect2(0, 128, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83xs0"]
+atlas = ExtResource("5_fs7ks")
+region = Rect2(0, 192, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ypfnu"]
+atlas = ExtResource("5_fs7ks")
+region = Rect2(0, 256, 128, 64)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_2ijsl"]
 atlas = ExtResource("5_igrcy")
 region = Rect2(0, 0, 64, 64)
@@ -42,13 +63,13 @@ region = Rect2(0, 0, 64, 64)
 atlas = ExtResource("5_igrcy")
 region = Rect2(0, 64, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_0gysh"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_igrcy"]
+atlas = ExtResource("6_fs7ks")
+region = Rect2(0, 0, 96, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fs7ks"]
 atlas = ExtResource("6_fs7ks")
 region = Rect2(0, 74, 96, 74)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vfarp"]
-atlas = ExtResource("6_fs7ks")
-region = Rect2(0, 148, 96, 74)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sxki6"]
 animations = [{
@@ -71,6 +92,26 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_0gysh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vfarp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6uwr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83xs0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ypfnu")
+}],
+"loop": 1,
+"name": &"Death",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_2ijsl")
 }, {
 "duration": 1.0,
@@ -82,10 +123,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_0gysh")
+"texture": SubResource("AtlasTexture_igrcy")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_vfarp")
+"texture": SubResource("AtlasTexture_fs7ks")
 }],
 "loop": 0,
 "name": &"Leap",
@@ -135,10 +176,10 @@ hearing_peripheral_radius_px = 9000.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1316916029]
 position = Vector2(0, 2)
 sprite_frames = SubResource("SpriteFrames_sxki6")
-animation = &"Leap"
+animation = &"Death"
 autoplay = "Idle"
 frame = 1
-frame_progress = 1.0
+frame_progress = 0.14717671
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=299562800]
 position = Vector2(-6, 3)
