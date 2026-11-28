@@ -10,7 +10,7 @@
 [ext_resource type="AudioStream" uid="uid://cphhadftbs24a" path="res://assets/audio/Death sound PLACEHOLDER.wav" id="7_vikkk"]
 [ext_resource type="AudioStream" uid="uid://dlpuhxip1hvtk" path="res://assets/audio/CorneredAnimal Hit Placeholder.wav" id="8_jugc0"]
 [ext_resource type="AudioStream" uid="uid://cf6022i032021" path="res://assets/audio/Ripping sound.wav" id="9_v5g4t"]
-[ext_resource type="Shader" uid="uid://3nqrh6jn7ra0" path="res://Scenes/enemies/sonar.gdshader" id="11_jfmkf"]
+[ext_resource type="Shader" uid="uid://3nqrh6jn7ra0" path="res://shader/sonar.gdshader" id="11_jfmkf"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_jwqwv"]
 light_mode = 2

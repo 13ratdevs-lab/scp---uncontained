@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://w66qdyu03chm"]
 
 [ext_resource type="Script" uid="uid://dhyi3x7l2n8gj" path="res://scripts/class_d_placeholder.gd" id="1_jwqwv"]
-[ext_resource type="Resource" uid="uid://bcrnhdji08hm2" path="res://scripts/d_class_voicebox.tres" id="2_ifvac"]
+[ext_resource type="Resource" uid="uid://bcrnhdji08hm2" path="res://tres/d_class_voicebox.tres" id="2_ifvac"]
 [ext_resource type="Texture2D" uid="uid://d3rrpygu68vvm" path="res://assets/images/foundation/d-class/D-Class Corpses.png" id="3_830ba"]
 [ext_resource type="Texture2D" uid="uid://cu1mw0cxrd8r6" path="res://assets/images/foundation/d-class/D-Class Basic Design.png" id="4_nbvk5"]
 [ext_resource type="AudioStream" uid="uid://dc8gavfssk8g3" path="res://assets/audio/BoneSnap Placeholder.wav" id="5_ykx3p"]
@@ -9,7 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://cphhadftbs24a" path="res://assets/audio/Death sound PLACEHOLDER.wav" id="7_2wk2q"]
 [ext_resource type="AudioStream" uid="uid://dlpuhxip1hvtk" path="res://assets/audio/CorneredAnimal Hit Placeholder.wav" id="8_n1ai2"]
 [ext_resource type="AudioStream" uid="uid://cf6022i032021" path="res://assets/audio/Ripping sound.wav" id="9_4d6tc"]
-[ext_resource type="Shader" uid="uid://3nqrh6jn7ra0" path="res://Scenes/enemies/sonar.gdshader" id="10_ifvac"]
+[ext_resource type="Shader" uid="uid://3nqrh6jn7ra0" path="res://shader/sonar.gdshader" id="10_ifvac"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pu2lt"]
 light_mode = 2

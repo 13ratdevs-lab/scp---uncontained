@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://mtu32f0uym5n"]
 
-[ext_resource type="Script" uid="uid://bqj16gwnl23k0" path="res://Scenes/door.gd" id="1_p0e35"]
+[ext_resource type="Script" uid="uid://bqj16gwnl23k0" path="res://scripts/door.gd" id="1_p0e35"]
 [ext_resource type="Texture2D" uid="uid://bbpd5t3d31n0m" path="res://assets/images/Containment Zones/Basic Door.png" id="1_w6aom"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m7ri8"]
