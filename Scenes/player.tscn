@@ -149,7 +149,7 @@ hearing_peripheral_radius_px = 9000.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1316916029]
 position = Vector2(0, 2)
 sprite_frames = SubResource("SpriteFrames_sxki6")
-animation = &"Idle"
+animation = &"Attack"
 autoplay = "Idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=299562800]
