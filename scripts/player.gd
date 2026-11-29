@@ -1,30 +1,30 @@
 extends CharacterBody2D
 #CURRENTLY NEED POLISHING OF THE VOICELINES AND MODEL
-
+@export var voicebox_heal: int = 20
 #Movement (not leap)
 var SPEED: float = 600.0
 var normal_speed: float = 600.0
 var slow_timer: float = 0.0
 var is_stunned: bool = false
-
+var dazed: float = 0.0
+var blur: float = 0.0
+var stumble_vector: Vector2 = Vector2.ZERO
+var stumble_timer: float = 0.0
 #Combat
+var is_alive: bool = true
 var is_attacking: bool = false
 var hitbox_offset: Vector2
 var health: int = 100
 var max_health: int = 100
-@export var voicebox_heal: int = 20
 var stun_health: int = 3
 # 3 is no stun, 2 is light blur(Gunfire and tutorial enemy attack), 1 is moderate(slow), 0 is heavy(Flashbang)
 var stun_timer: Timer
-var is_alive: bool = true
-
 #Amnesiac Cloud
 @export var amnesiac_cloud_scene: PackedScene
 @export var cloud_cooldown: float = 8.0
 var can_use_cloud: bool = true
 var cloud_timer: Timer
 @onready var amnesiac_cloud: AudioStreamPlayer2D = $"Amnesiac Cloud"
-
 #Leap Variables, some are for testing different types of leaps
 var is_charging_leap: bool = false
 var is_leaping: bool = false
@@ -37,39 +37,31 @@ var leap_turn_speed: float = 4.5
 var leap_direction: Vector2 = Vector2.ZERO
 var leap_timer: Timer
 var hit_enemies: Array[Node2D] = []
-
-var dazed: float = 0.0
-var blur: float = 0.0
-var stumble_vector: Vector2 = Vector2.ZERO
-var stumble_timer: float = 0.0
-
 #Voiceboxes
 @export var max_voiceboxes: int = 5
 @export var devoid_voicebox: VoiceboxRow
+var is_harvesting: bool = false
 var voicebox_selection: Array[VoiceboxRow] = []
 var selected_slot: int = 0
 var selection_open: bool = false
 @onready var voiceline: AudioStreamPlayer2D = $Voiceline
 @onready var voicebox_row: HBoxContainer = get_tree().root.find_child("VoiceboxRow", true, false)
 @onready var voiceline_dial: VoicelineDial = get_tree().root.find_child("VoicelineDial", true, false)
-var is_harvesting: bool = false
 @export var harvest_duration: float = 0.8 #For animation
-
 #Hearing
 var hearing_active: bool = false
 var normal_texture_scale: float = 1.0
+var hearing_tween: Tween = null
+var normal_light_energy: float = 1.0
+var normal_light_color: Color = Color.WHITE
 @export var hearing_texture_scale: float = 3.5
 @export var hearing_speed_multiplier: float = 0.45
 @onready var periphery_hearing: PointLight2D = $Peripherial
 signal hearing_mode_ended
-var hearing_tween: Tween = null
-var normal_light_energy: float = 1.0
-var normal_light_color: Color = Color.WHITE
 @onready var peripheral_shader: ShaderMaterial = $PeripherialVision/ColorRect.material as ShaderMaterial
 @export var normal_peripheral_radius_px: float = 260.0
 @export var hearing_peripheral_radius_px: float = 850.0
 #@onready var hearing_active_audio: AudioStreamPlayer2D = $Hearing
-
 #Audio
 var move_audio_timer: float = 0.0
 var step_interval_timer: float = 0.0
@@ -123,17 +115,16 @@ func _ready() -> void:
 		peripheral_shader.set_shader_parameter("radius_px", normal_peripheral_radius_px)
 
 func _physics_process(delta: float) -> void:
+	handle_leap_input(delta)
+	handle_voicebox_input()
+	handle_cloud_input()
+	handle_hearing_input()
 	if not is_alive:
 		return
 	if is_harvesting:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
-	handle_leap_input(delta)
-	handle_voicebox_input()
-	handle_cloud_input()
-	handle_hearing_input()
-	
 	if Input.is_action_just_pressed("attack") and not is_attacking and not is_leaping and not is_charging_leap:
 		if hearing_active:
 			set_hearing_mode(false)
@@ -186,10 +177,8 @@ func handle_leap_input(delta: float) -> void:
 		leap_charge = 0.0
 		charging_pounce.play()
 		$AnimatedSprite2D.play("Leap")
-		
 	if is_charging_leap:
 		leap_charge = min(leap_charge + delta, max_leap_charge)
-		
 		if Input.is_action_just_released("Leap"):
 			if leap_charge >= max_leap_charge:
 				_start_leap()
