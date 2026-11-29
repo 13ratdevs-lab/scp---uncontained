@@ -388,10 +388,11 @@ func take_damage(damage: int, _attacker_position: Vector2 = Vector2.ZERO) -> voi
 	health -= damage
 	print(health)
 	if health <= 0:
+		$AnimatedSprite2D.play("Death")
 		_die()
-
 func _die() -> void:
 	if not is_alive:
+		
 		return
 	is_alive = false
 	velocity = Vector2.ZERO
