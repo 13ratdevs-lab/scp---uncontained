@@ -40,7 +40,7 @@ var target_position: Vector2 = Vector2.ZERO
 var is_alive: bool = true
 var health: int = 60
 var target : Node2D = null
-var SPEED: int = 250.0
+var SPEED: float = 250.0
 
 #Voicebox
 var has_voicebox: bool = false
@@ -107,7 +107,7 @@ func _process(_delta: float) -> void:
 		else:
 			animated_sprite_2d.visible = true
 			if player.hearing_active and is_alive:
-				var distance_to_player := global_position.distance_to(player.global_position)
+				distance_to_player = global_position.distance_to(player.global_position)
 				if distance_to_player <= player.hearing_peripheral_radius_px:
 					show_sonar = true
 	if sonar_ping:
