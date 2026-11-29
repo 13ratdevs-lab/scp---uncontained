@@ -58,10 +58,6 @@ region = Rect2(0, 0, 96, 74)
 atlas = ExtResource("6_qqcod")
 region = Rect2(0, 74, 96, 74)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_y6uwr"]
-atlas = ExtResource("6_qqcod")
-region = Rect2(0, 148, 96, 74)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_sxki6"]
 animations = [{
 "frames": [{
@@ -104,9 +100,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vfarp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_y6uwr")
 }],
 "loop": 0,
 "name": &"Leap",
@@ -156,7 +149,7 @@ hearing_peripheral_radius_px = 9000.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1316916029]
 position = Vector2(0, 2)
 sprite_frames = SubResource("SpriteFrames_sxki6")
-animation = &"Leap"
+animation = &"Idle"
 autoplay = "Idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=299562800]
