@@ -137,24 +137,49 @@ scale = Vector2(2, 2)
 tile_set = SubResource("TileSet_sxki6")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=13946875]
-visible = false
 color = Color(0.19607843, 0.19607843, 0.19607843, 1)
 
-[node name="Spots" type="Node2D" parent="." unique_id=764623024]
+[node name="HideNodes" type="Node2D" parent="." unique_id=16392753]
 
-[node name="CalmNodes" type="Node2D" parent="Spots" unique_id=1246178752]
+[node name="HideNode" type="Marker2D" parent="HideNodes" unique_id=917986027]
 
-[node name="CalmNode" type="Marker2D" parent="Spots/CalmNodes" unique_id=506549841]
+[node name="CalmNodes2D" type="Node2D" parent="." unique_id=1246178752]
 
-[node name="HideNodes" type="Node2D" parent="Spots" unique_id=16392753]
+[node name="CalmNode" type="Marker2D" parent="CalmNodes2D" unique_id=1956676047 groups=["CALMSPOTS"]]
+position = Vector2(1165, 625.5)
 
-[node name="HideNode" type="Marker2D" parent="Spots/HideNodes" unique_id=917986027]
+[node name="CalmNode2" type="Marker2D" parent="CalmNodes2D" unique_id=393760291 groups=["CALMSPOTS"]]
+position = Vector2(1165, 499)
 
-[node name="Player" parent="." unique_id=2106888684 instance=ExtResource("3_sr4ar")]
-position = Vector2(992, 334)
+[node name="CalmNode3" type="Marker2D" parent="CalmNodes2D" unique_id=676210487 groups=["CALMSPOTS"]]
+position = Vector2(1165, 416.5)
+
+[node name="CalmNode4" type="Marker2D" parent="CalmNodes2D" unique_id=834171646 groups=["CALMSPOTS"]]
+position = Vector2(1165, 416.5)
+
+[node name="CalmNode5" type="Marker2D" parent="CalmNodes2D" unique_id=566821866 groups=["CALMSPOTS"]]
+position = Vector2(1143, 374)
+
+[node name="CalmNode6" type="Marker2D" parent="CalmNodes2D" unique_id=1787539000 groups=["CALMSPOTS"]]
+position = Vector2(1140.5, 291.5)
+
+[node name="CalmNode7" type="Marker2D" parent="CalmNodes2D" unique_id=784935189 groups=["CALMSPOTS"]]
+position = Vector2(1140, 231)
+
+[node name="CalmNode8" type="Marker2D" parent="CalmNodes2D" unique_id=1736286517 groups=["CALMSPOTS"]]
+position = Vector2(1140, 231)
+
+[node name="CalmNode9" type="Marker2D" parent="CalmNodes2D" unique_id=534340668 groups=["CALMSPOTS"]]
+position = Vector2(935.5, 231)
+
+[node name="CalmNode10" type="Marker2D" parent="CalmNodes2D" unique_id=2142223606 groups=["CALMSPOTS"]]
+position = Vector2(934.5, 332)
 
 [node name="Tutorial Enemies" type="Node2D" parent="." unique_id=252157204]
 position = Vector2(761, -158)
+
+[node name="Player" parent="." unique_id=2106888684 instance=ExtResource("3_sr4ar")]
+position = Vector2(992, 334)
 
 [node name="Doors" type="Node2D" parent="." unique_id=718738462]
 

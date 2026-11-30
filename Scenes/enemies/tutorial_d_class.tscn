@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://d0ih2u0hpl30e"]
+
+[ext_resource type="Script" uid="uid://dhyi3x7l2n8gj" path="res://scripts/class_d_placeholder.gd" id="1_kx7fn"]
+[ext_resource type="Texture2D" uid="uid://d3rrpygu68vvm" path="res://assets/images/foundation/d-class/D-Class Corpses.png" id="2_8l36e"]
+[ext_resource type="Resource" uid="uid://bcrnhdji08hm2" path="res://scripts/d_class_voicebox.tres" id="2_p6eq1"]
+[ext_resource type="Texture2D" uid="uid://cu1mw0cxrd8r6" path="res://assets/images/foundation/d-class/D-Class Basic Design.png" id="3_gycvm"]
+[ext_resource type="AudioStream" uid="uid://dc8gavfssk8g3" path="res://assets/audio/BoneSnap Placeholder.wav" id="5_jkbhi"]
+[ext_resource type="AudioStream" uid="uid://cikanf3x2hpsx" path="res://assets/audio/Attacking Placeholder.wav" id="6_5q1dl"]
+[ext_resource type="AudioStream" uid="uid://cphhadftbs24a" path="res://assets/audio/Death sound PLACEHOLDER.wav" id="7_o2ncu"]
+[ext_resource type="AudioStream" uid="uid://dlpuhxip1hvtk" path="res://assets/audio/CorneredAnimal Hit Placeholder.wav" id="8_vno5a"]
+[ext_resource type="AudioStream" uid="uid://cf6022i032021" path="res://assets/audio/Ripping sound.wav" id="9_1b831"]
+[ext_resource type="Shader" uid="uid://3nqrh6jn7ra0" path="res://Scenes/enemies/sonar.gdshader" id="10_x375y"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pu2lt"]
+light_mode = 2
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ryjjo"]
+atlas = ExtResource("2_8l36e")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brtt6"]
+atlas = ExtResource("2_8l36e")
+region = Rect2(0, 32, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gl2me"]
+atlas = ExtResource("2_8l36e")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cm3ek"]
+atlas = ExtResource("2_8l36e")
+region = Rect2(64, 32, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xpfa7"]
+atlas = ExtResource("3_gycvm")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sxki6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ryjjo")
+}],
+"loop": 0,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brtt6")
+}],
+"loop": 0,
+"name": &"die_by_leap",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gl2me")
+}],
+"loop": 1,
+"name": &"harvested",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cm3ek")
+}],
+"loop": 1,
+"name": &"harvested_leap",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xpfa7")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 0.25
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bo1nx"]
+radius = 1.25
+height = 5.25
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m7ri8"]
+radius = 12.25
+height = 53.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lawvu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sxki6"]
+radius = 100.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sxki6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sxki6"]
+shader = ExtResource("10_x375y")
+shader_parameter/ring_color = Color(1, 0.85, 0.1, 1)
+shader_parameter/pulse_duration = 0.8
+shader_parameter/pause_duration = 0.75
+
+[node name="Class-D" type="CharacterBody2D" unique_id=133617844]
+light_mask = 2
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_pu2lt")
+scale = Vector2(8, 8)
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_kx7fn")
+voicebox_grab = ExtResource("2_p6eq1")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=122766621]
+light_mask = 2
+use_parent_material = true
+scale = Vector2(0.23, 0.23)
+sprite_frames = SubResource("SpriteFrames_sxki6")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=555110845]
+position = Vector2(0.5, 0)
+shape = SubResource("CapsuleShape2D_bo1nx")
+
+[node name="Sight" type="Area2D" parent="." unique_id=2025646782]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight" unique_id=1633990200]
+position = Vector2(25, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_m7ri8")
+
+[node name="Injured" type="AudioStreamPlayer2D" parent="." unique_id=1545780750]
+visible = false
+stream = ExtResource("5_jkbhi")
+
+[node name="TakeDamage" type="AudioStreamPlayer2D" parent="." unique_id=1023522911]
+visible = false
+stream = ExtResource("6_5q1dl")
+
+[node name="Death" type="AudioStreamPlayer2D" parent="." unique_id=707329738]
+visible = false
+stream = ExtResource("7_o2ncu")
+volume_db = -12.772
+pitch_scale = 0.86
+
+[node name="Stun" type="AudioStreamPlayer2D" parent="." unique_id=1812371831]
+visible = false
+stream = ExtResource("8_vno5a")
+
+[node name="Harvest" type="AudioStreamPlayer2D" parent="." unique_id=707603079]
+visible = false
+stream = ExtResource("9_1b831")
+pitch_scale = 0.62
+
+[node name="Timer" type="Timer" parent="." unique_id=2035643651]
+wait_time = 9.99
+one_shot = true
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1454165656]
+visible = false
+target_position = Vector2(55, 0)
+collision_mask = 5
+
+[node name="RayCastWalls" type="ShapeCast2D" parent="." unique_id=484209647]
+visible = false
+position = Vector2(0.5, 0)
+scale = Vector2(0.12, 0.17)
+shape = SubResource("CapsuleShape2D_lawvu")
+target_position = Vector2(0, 0)
+collision_mask = 32772
+
+[node name="ChaseRadius" type="Area2D" parent="." unique_id=911813007]
+visible = false
+metadata/_edit_group_ = true
+
+[node name="RadiusCollisionShape" type="CollisionShape2D" parent="ChaseRadius" unique_id=141932648]
+shape = SubResource("CircleShape2D_sxki6")
+
+[node name="LarynxHarvest" type="Area2D" parent="." unique_id=764144307]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LarynxHarvest" unique_id=1522865389]
+scale = Vector2(0.25, 0.25)
+shape = SubResource("CapsuleShape2D_sxki6")
+
+[node name="SonarLayer" type="CanvasLayer" parent="." unique_id=637201266]
+layer = 2
+visible = false
+
+[node name="SonarPing" type="ColorRect" parent="SonarLayer" unique_id=1306885005]
+material = SubResource("ShaderMaterial_sxki6")
+offset_right = 128.0
+offset_bottom = 128.0
+
+[connection signal="body_entered" from="Sight" to="." method="_on_sight_body_entered"]
+[connection signal="body_exited" from="Sight" to="." method="_on_sight_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
