@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmcgqok2kmged"
-path="res://.godot/imported/939 combat animation-Sheet-sheet Updated.png-e03e2051340e253d7b61bb3f8bea9e1d.ctex"
+uid="uid://uuhlpnsl666w"
+path="res://.godot/imported/939Player.png-163fd5e87851bdbbf00a889204d9b1d5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/player/939 combat animation-Sheet-sheet Updated.png"
-dest_files=["res://.godot/imported/939 combat animation-Sheet-sheet Updated.png-e03e2051340e253d7b61bb3f8bea9e1d.ctex"]
+source_file="res://assets/images/player/939Player.png"
+dest_files=["res://.godot/imported/939Player.png-163fd5e87851bdbbf00a889204d9b1d5.ctex"]
 
 [params]
 
