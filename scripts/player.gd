@@ -9,6 +9,8 @@ var is_stunned: bool = false
 
 #Combat
 var is_attacking: bool = false
+var last_attack_time: int = 0
+var alt_attack: bool = false
 var hitbox_offset: Vector2
 var health: int = 100
 var max_health: int = 100
@@ -17,6 +19,7 @@ var stun_health: int = 3
 # 3 is no stun, 2 is light blur(Gunfire and tutorial enemy attack), 1 is moderate(slow), 0 is heavy(Flashbang)
 var stun_timer: Timer
 var is_alive: bool = true
+@onready var low_health_overlay: ColorRect = get_tree().root.find_child("LowHealthPulse", true, false)
 
 #Amnesiac Cloud
 @export var amnesiac_cloud_scene: PackedScene
@@ -54,6 +57,12 @@ var selection_open: bool = false
 @onready var voiceline_dial: VoicelineDial = get_tree().root.find_child("VoicelineDial", true, false)
 var is_harvesting: bool = false
 @export var harvest_duration: float = 0.8 #For animation
+@export var voiceline_hear_radius: float = 650.0
+#Unselected = US Background = BG Selected = S Border = B
+const USBG := Color(0.16, 0.04, 0.05, 0.90)
+const USB := Color(0.42, 0.09, 0.11, 0.95)
+const SBG := Color(0.38, 0.06, 0.08, 0.96)
+const SB := Color(1, 0.24, 0.16, 1)
 
 #Hearing
 var hearing_active: bool = false
@@ -95,6 +104,8 @@ func _ready() -> void:
 	hitbox_offset = hitbox.position 
 	hitbox.monitoring = false
 	
+	update_voicebox_theme()
+	
 	stun_timer = Timer.new()
 	add_child(stun_timer)
 	stun_timer.one_shot = true
@@ -135,13 +146,22 @@ func _physics_process(delta: float) -> void:
 	handle_hearing_input()
 	
 	if Input.is_action_just_pressed("attack") and not is_attacking and not is_leaping and not is_charging_leap:
-		if hearing_active:
-			set_hearing_mode(false)
+		var now := Time.get_ticks_msec()
+		alt_attack = (now - last_attack_time < 900) and not alt_attack
+		last_attack_time = now
+		
+		set_hearing_mode(false)
 		is_attacking = true 
 		hit_enemies.clear()
 		hitbox.monitoring = true
 		swing.play()
+		$AnimatedSprite2D.flip_v = alt_attack
 		$AnimatedSprite2D.play("Attack")
+		await get_tree().create_timer(.45).timeout
+		$AnimatedSprite2D.play("Idle")
+		is_attacking = false
+		hitbox.monitoring = false
+		hit_enemies.clear()
 		return
 	
 	if dazed > 0.0:
@@ -169,6 +189,16 @@ func _physics_process(delta: float) -> void:
 		look_at(get_global_mouse_position())
 
 func _process(delta: float) -> void:
+	if low_health_overlay and low_health_overlay.material is ShaderMaterial:
+		var mat := low_health_overlay.material as ShaderMaterial
+		if health > 0 and health < 60:
+			var severity: float = clampf((40 - float(health)) / 40, 0.15, 1)
+			var pulse_speed: float = lerpf(3, 7, severity)
+			var pulse: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.001 * pulse_speed)
+			var target_intensity: float = lerpf(0.25, 0.75, severity) * lerpf(0.55, 1, pulse)
+			mat.set_shader_parameter("intensity", target_intensity)
+		else: 
+			mat.set_shader_parameter("intensity", 0)
 	if peripheral_shader:
 		var screen_pos := get_global_transform_with_canvas().origin
 		var viewport_size := get_viewport_rect().size
@@ -182,10 +212,10 @@ func handle_hearing_input() -> void:
 
 func handle_leap_input(delta: float) -> void:
 	if Input.is_action_just_pressed("Leap") and not is_leaping and not is_attacking:
+		$AnimatedSprite2D.play("Leap")
 		is_charging_leap = true
 		leap_charge = 0.0
 		charging_pounce.play()
-		$AnimatedSprite2D.play("Leap")
 		
 	if is_charging_leap:
 		leap_charge = min(leap_charge + delta, max_leap_charge)
@@ -249,8 +279,9 @@ func handle_cloud_input() -> void:
 			cloud_timer.start()
 			
 			var cloud := amnesiac_cloud_scene.instantiate()
-			cloud.global_position = global_position
 			get_tree().current_scene.add_child(cloud)
+			cloud.global_position = global_position
+			cloud.z_index = 5
 			amnesiac_cloud.play()
 
 func set_hearing_mode(active: bool) -> void:
@@ -306,6 +337,20 @@ func play_voiceline_at(line_index: int) -> void:
 		if stream and not voiceline.playing:
 			voiceline.stream = stream
 			voiceline.play()
+			
+	if current_voicebox == devoid_voicebox:
+		return
+			
+	if line_index >= 0 and line_index < current_voicebox.voiceline_commands.size():
+		var cmd := current_voicebox.voiceline_commands[line_index]
+		broadcast_voiceline_command(cmd, global_position, current_voicebox.speaker_name)
+
+func broadcast_voiceline_command(cmd: VoiceboxRow.CommandType, sound_origin: Vector2, speaker: String) -> void:
+	for enemy in get_tree().get_nodes_in_group("Enemies"):
+		if not is_instance_valid(enemy) or not enemy.has_method("hear_voiceline_command"):
+			continue
+		if global_position.distance_to(enemy.global_position) <= voiceline_hear_radius:
+			enemy.hear_voiceline_command(cmd, sound_origin, speaker)
 
 func start_harvest() -> void:
 	is_harvesting = true
@@ -386,12 +431,10 @@ func walk_audio(delta: float) -> void:
 		move_audio_timer = 0.0
 		step_interval_timer = 0.0
 
-#Attacking 
-func _on_animated_sprite_2d_animation_finished() -> void:
-	if is_attacking:
-		is_attacking = false
-		hitbox.monitoring = false
-		hit_enemies.clear()
+#Attacking I forgot why I have this and serves no purpose right now. 
+#func _on_animated_sprite_2d_animation_finished() -> void:
+	#if is_attacking:
+		#print(health)
 
 func take_damage(damage: int, _attacker_position: Vector2 = Vector2.ZERO) -> void:
 	if not is_alive:
@@ -413,7 +456,7 @@ func _die() -> void:
 	hitbox.set_deferred("monitoring", false)
 	$CollisionShape2D.set_deferred("disabled", true)
 	
-	#$AnimatedSprite2D.play("Die")
+	$AnimatedSprite2D.play("Death")
 	#AUDIO HERE
 
 func stun_damage(target_stun_level: int, _attacker_position: Vector2) -> void:
@@ -482,7 +525,31 @@ func update_voicebox_ui() -> void:
 			icon_node.visible = false
 		
 		slot.modulate = Color(1.2, 1.2, 1.2) if i == selected_slot else Color(0.6, 0.6, 0.6)
-	
+
+func update_voicebox_theme() -> void:
+	if not voicebox_row:
+		return
+	var slots := voicebox_row.get_children()
+	for i in range(slots.size()):
+		var slot := slots[i] as Control
+		if not slot:
+			continue
+		var is_selected := (i == selected_slot)
+		if slot is Panel or slot is PanelContainer:
+			var style := StyleBoxFlat.new()
+			style.bg_color = SBG if is_selected else USBG
+			style.border_color = SB if is_selected else USB
+			style.set_border_width_all(3 if is_selected else 2)
+			style.set_corner_radius_all(8)
+			style.content_margin_bottom = 8
+			style.content_margin_left = 8
+			style.content_margin_right = 8
+			style.content_margin_top = 8
+			slot.add_theme_stylebox_override("panel", style)
+			
+		slot.modulate = Color(1, 0.88, 0.85, 1) if is_selected else Color(0.68, 0.35, 0.36, 0.85)
+		slot.scale = Vector2(1.08, 1.08) if is_selected else Vector2.ONE
+
 func dim_room_lights(dim: bool) -> void:
 	for node in get_tree().current_scene.find_children("*", "PointLight2D", true, false):
 		var light := node as PointLight2D

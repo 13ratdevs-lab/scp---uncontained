@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://b5p7io82f6qe7" path="res://assets/audio/Amnesiac Cloud.wav" id="11_ukyrk"]
 [ext_resource type="Shader" uid="uid://yfnq7ancw1aj" path="res://Scenes/peripherial.gdshader" id="14_7dp3o"]
 [ext_resource type="Script" uid="uid://440skvsxrk1m" path="res://voiceline_dial.gd" id="15_fd4e3"]
+[ext_resource type="Shader" uid="uid://nivwo8i2plur" path="res://Scenes/lowhealth.gdshader" id="16_fd4e3"]
 [ext_resource type="Shader" uid="uid://cw5kcy0u7wffp" path="res://Scenes/levels/light containment.gdshader" id="17_qqcod"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fd4e3"]
@@ -74,7 +75,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"Attack",
-"speed": 12.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -89,7 +90,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wpjfl")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Death",
 "speed": 5.0
 }, {
@@ -97,18 +98,18 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_bi64h")
 }, {
-"duration": 1.0,
+"duration": 0.3,
 "texture": SubResource("AtlasTexture_2ijsl")
 }],
 "loop": 1,
 "name": &"Idle",
-"speed": 5.0
+"speed": 1.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_p1odr")
 }, {
-"duration": 1.0,
+"duration": 3.0,
 "texture": SubResource("AtlasTexture_0gysh")
 }],
 "loop": 0,
@@ -147,6 +148,11 @@ shader = ExtResource("17_qqcod")
 shader_parameter/dazed = 0.0
 shader_parameter/blur = 0.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m7ri8"]
+shader = ExtResource("16_fd4e3")
+shader_parameter/intensity = 0.0
+shader_parameter/blood_color = Color(0.65, 0.02, 0.03, 1)
+
 [node name="Player" type="CharacterBody2D" unique_id=2106888684 groups=["Player"]]
 texture_filter = 1
 collision_mask = 4
@@ -157,9 +163,9 @@ normal_peripheral_radius_px = 320.0
 hearing_peripheral_radius_px = 9000.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1316916029]
-position = Vector2(0, 2)
+position = Vector2(16, 3)
 sprite_frames = SubResource("SpriteFrames_sxki6")
-animation = &"Leap"
+animation = &"Idle"
 autoplay = "Idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=299562800]
@@ -222,6 +228,10 @@ zoom = Vector2(0.8, 0.8)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 463.0
+offset_top = 187.0
+offset_right = -481.0
+offset_bottom = -469.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -308,6 +318,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="LowHealthOverlay" type="CanvasLayer" parent="." unique_id=915274933]
+
+[node name="LowHealthPulse" type="ColorRect" parent="LowHealthOverlay" unique_id=1082306895]
+material = SubResource("ShaderMaterial_m7ri8")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

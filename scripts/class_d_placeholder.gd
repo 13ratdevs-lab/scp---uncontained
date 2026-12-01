@@ -1,10 +1,17 @@
 class_name BaseHuman
 extends CharacterBody2D
 
+@export var voicebox_grab: VoiceboxRow = preload("res://scripts/d_class_voicebox.tres")
 @export var hiding_group: String = "HIDESPOTS"
 @export var faction_group: String = "DClass"
+
 #States and statuses
-enum States{CALM, CHASED, SCARED}
+enum States{
+	CALM, 
+	CHASED, 
+	SCARED
+	}
+
 var current_state = States.CALM
 var has_seen_player: bool = false
 var is_hiding: bool = false
@@ -13,6 +20,11 @@ var default_material: Material = null
 var heard_material: CanvasItemMaterial = null
 var last_known_player_position: Vector2 = Vector2.ZERO
 var has_last_known_position: bool = false
+var investigate_target: Vector2 = Vector2.ZERO
+var sound_waypoint: Vector2 = Vector2.ZERO
+var distract_timer: float = 0
+var is_investigating_sound: bool = false
+var target_command_door: Door = null
 
 #Colored Threat, Red is dangerous, yellow is safe, green might be later on 
 @export var armed_dangerous: bool = false 
@@ -45,7 +57,7 @@ var SPEED: float = 250.0
 #Voicebox
 var has_voicebox: bool = false
 var died_from_leap: bool = false
-@export var voicebox_grab: VoiceboxRow
+#@export var voicebox_grab: VoiceboxRow
 var player_harvest: Node2D = null
 var player_in_harvest_zone: Node2D = null
 
@@ -102,19 +114,35 @@ func _process(_delta: float) -> void:
 	var player := get_tree().get_first_node_in_group("Player")
 	var show_sonar:bool = false
 	if player and "hearing_active" in player:
+		var in_hearing: bool = player.hearing_active
 		if is_hiding:
-			animated_sprite_2d.visible = not player.hearing_active
+			animated_sprite_2d.visible = not in_hearing
 		else:
 			animated_sprite_2d.visible = true
-			if player.hearing_active and is_alive:
-				distance_to_player = global_position.distance_to(player.global_position)
-				if distance_to_player <= player.hearing_peripheral_radius_px:
-					show_sonar = true
+		if is_alive and not is_hiding:
+			var distance_to_player: float = global_position.distance_to(player.global_position)
+			var is_moving: bool = velocity.length() > 15
+			if in_hearing and distance_to_player <= player.hearing_peripheral_radius_px:
+				show_sonar = true
+			elif is_moving and distance_to_player <= player.hearing_peripheral_radius_px:
+				show_sonar = true
+				
 	if sonar_ping:
 		sonar_ping.visible = show_sonar
 		if show_sonar:
-			var screen_pos := get_global_transform_with_canvas().origin
-			sonar_ping.position = screen_pos - (sonar_ping.size * 0.5)
+			var mat := sonar_ping.material as ShaderMaterial
+			if not player.hearing_active:
+				sonar_ping.scale = Vector2(0.5, 0.5)
+				sonar_ping.modulate.a = 1
+				if mat:
+					mat.set_shader_parameter("pulse_speed", 6)
+			else:
+				sonar_ping.scale = Vector2.ONE
+				sonar_ping.modulate.a = 1
+				if mat: 
+					mat.set_shader_parameter("pulse_speed", 2)
+			var screen_pos: Vector2 = get_global_transform_with_canvas().origin
+			sonar_ping.position = screen_pos - (sonar_ping.size * sonar_ping.scale * 0.5)
 			
 	if not is_alive and has_voicebox and player_in_harvest_zone != null:
 		if Input.is_action_just_pressed("interact"):
@@ -137,7 +165,7 @@ func _physics_process(delta: float) -> void:
 		distance_to_player = 99999.0
 	match current_state:
 		States.CALM:
-			if has_seen_player:
+			if has_seen_player and not is_investigating_sound and distract_timer <= 0:
 				current_state = States.SCARED
 				active_calm_node = null
 				return
@@ -149,18 +177,49 @@ func _physics_process(delta: float) -> void:
 				visited_nodes_cooldown[spot] -= delta
 				if visited_nodes_cooldown[spot] <= 0.0:
 					visited_nodes_cooldown.erase(spot)
-			if target: 
+					
+			# 1. DETECTION FIRST (Works during normal patrol, LURE, OPEN, AND DISTRACT!)
+			if target:
+				distract_timer = 0.0
+				is_investigating_sound = false
+				target_command_door = null
 				look_at(target.global_position)
+				#Audio Spot for seeing but not recognizing the player as a monster
 				reaction_time += delta
 				if reaction_time >= REACTION_DELAY:
 					current_state = States.CHASED
 					has_seen_player = true
 					chase_radius.monitoring = true
 					$ChaseRadius/RadiusCollisionShape.disabled = false
-					active_calm_node = null 
-			else: 
-				reaction_time = 0.0
+					active_calm_node = null
+				return
 				
+			reaction_time = 0.0
+			
+			# 2. MOVEMENT (Distracted -> Lured/Door Command -> Normal Calm Patrol)
+			if distract_timer > 0:
+				distract_timer -= delta
+				velocity = Vector2.ZERO
+			elif is_investigating_sound:
+				var dir := (sound_waypoint - global_position).normalized()
+				velocity = dir * (SPEED * 0.6)
+				rotation = rotate_toward(rotation, dir.angle(), 6 * delta)
+				
+				if is_instance_valid(target_command_door) and global_position.distance_to(target_command_door.global_position) < 42:
+					target_command_door.open_door()
+					target_command_door = null
+					is_investigating_sound = false
+					velocity = Vector2.ZERO
+				elif global_position.distance_to(investigate_target) < 32:
+					is_investigating_sound = false
+					velocity = Vector2.ZERO
+				elif global_position.distance_to(sound_waypoint) < 28 or is_on_wall():
+					if sound_waypoint == investigate_target:
+						is_investigating_sound = false
+						velocity = Vector2.ZERO
+					else:
+						sound_waypoint = get_sound_waypoint(investigate_target)
+			else:
 				if calm_pause_timer > 0:
 					calm_pause_timer -= delta
 					velocity = Vector2.ZERO
@@ -180,7 +239,7 @@ func _physics_process(delta: float) -> void:
 						var direction = (active_calm_node.global_position - global_position).normalized()
 						velocity = direction * (SPEED * 0.45)
 						rotation = rotate_toward(rotation, velocity.angle(), 4.0 * delta)
-		
+			
 		States.CHASED:
 			if not player_in_range:
 				var main_scene = get_tree().current_scene
@@ -297,6 +356,66 @@ func on_player_hearing_ended() -> void:
 	if is_hiding:
 		animated_sprite_2d.visible = true
 
+func hear_voiceline_command(cmd: VoiceboxRow.CommandType, sound_origin: Vector2, _speaker: String) -> void:
+	if not is_alive or current_state == States.CHASED or target != null:
+		return
+	if chase_radius:
+		chase_radius.set_deferred("monitoring", true)
+		for child in chase_radius.get_children():
+			if child is CollisionShape2D:
+				child.set_deferred("disabled", false)
+	match cmd:
+		VoiceboxRow.CommandType.OPEN:
+			var nearest_door := find_nearest_command_door(450)
+			if nearest_door:
+				is_hiding = false
+				animated_sprite_2d.visible = true
+				active_hide_node = null
+				distract_timer = 0
+				target_command_door = nearest_door
+				investigate_target = nearest_door.global_position
+				sound_waypoint = get_sound_waypoint(investigate_target)
+				is_investigating_sound = true
+				current_state = States.CALM
+		VoiceboxRow.CommandType.DISTRACT:
+			if not is_hiding:
+				target_command_door = null
+				is_investigating_sound = true
+				velocity = Vector2.ZERO
+				rotation = (global_position - sound_origin).angle()
+				distract_timer = 3.5
+				current_state = States.CALM
+		VoiceboxRow.CommandType.LURE:
+			if not is_hiding:
+				target_command_door = null
+				distract_timer = 0
+				investigate_target = sound_origin
+				sound_waypoint = get_sound_waypoint(investigate_target)
+				is_investigating_sound = true
+				current_state = States.CALM
+		VoiceboxRow.CommandType.CLEAR:
+			if is_hiding:
+				is_hiding = false
+				has_seen_player = false
+				animated_sprite_2d.visible = true
+				active_hide_node = null
+				target_command_door = null
+				is_investigating_sound = false
+				current_state = States.CALM
+			
+
+func find_nearest_command_door(max_dist: float) -> Door:
+	var best_door: Door = null
+	var best_dist := max_dist
+	for node in get_tree().get_nodes_in_group("Doors"):
+		var door := node as Door
+		if door and not door.is_open and not door.is_locked and door.open_command:
+			var d := global_position.distance_to(door.global_position)
+			if d < best_dist:
+				best_dist = d
+				best_door = door
+	return best_door
+
 func player_harvest_voicebox() -> void:
 	if player_in_harvest_zone and player_in_harvest_zone.has_method("add_voicebox"):
 		if player_in_harvest_zone.voicebox_selection.size() >= player_in_harvest_zone.max_voiceboxes:
@@ -398,6 +517,9 @@ func _ignore_unloced_doors() -> void:
 				ray_cast_walls.add_exception(door)
 #Targetting
 func _check_los() -> void:
+	if not player_in_range:
+		return
+		player_in_range = get_tree().get_first_node_in_group("Player")
 	var target_node = active_escape_node if active_escape_node else active_calm_node
 	
 	if current_state == States.CHASED and target_node != null:
@@ -431,6 +553,20 @@ func _flee(delta: float) -> void:
 		return
 	
 	var flee_direction = (global_position - player_in_range.global_position).normalized()
+	
+	var best_door_score:float = -99999
+	for node in get_tree().get_nodes_in_group("Doors"):
+		var door := node as Door
+		if door and not door.is_locked:
+			var dist : float = global_position.distance_to(door.global_position)
+			if dist > 24 and dist < 450:
+				var to_door: Vector2 = (door.global_position - global_position).normalized()
+				var align: float = to_door.dot((global_position - player_in_range.global_position).normalized())
+				if align > -0.15 and has_clear_node_path(door.global_position):
+					var score := (align * 300) - dist
+					if score > best_door_score:
+						best_door_score = score
+						flee_direction = to_door
 	
 	var num_rays = 16
 	var calculate_route = 90
@@ -749,6 +885,33 @@ func _trigger_amnesia() -> void:
 	chase_radius.set_deferred("monitoring", false)
 	$ChaseRadius/RadiusCollisionShape.set_deferred("disabled", true)
 
+func get_sound_waypoint(goal_pos: Vector2) -> Vector2:
+	if has_clear_node_path(goal_pos):
+		return goal_pos
+	var best_spot: Marker2D = null
+	var best_dist : float = INF
+	
+	for spot in get_tree().get_nodes_in_group("CALMSPOTS"):
+		var marker := spot as Marker2D
+		if not marker:
+			continue
+		if global_position.distance_to(marker.global_position) < 24:
+			continue
+		if has_clear_node_path(marker.global_position):
+			var dist_to_goal: float = marker.global_position.distance_to(goal_pos)
+			if dist_to_goal < best_dist:
+				best_dist = dist_to_goal
+				best_spot = marker
+	return best_spot.global_position if best_spot else goal_pos
+
+func has_clear_node_path(target_pos: Vector2) -> bool:
+	var exclude_list: Array[RID] = [get_rid()]
+	for door in get_tree().get_nodes_in_group("Doors"):
+		if door is CollisionObject2D and not door.is_in_group("LockedDoors"):
+			exclude_list.append(door.get_rid())
+	var query := PhysicsRayQueryParameters2D.create(global_position, target_pos, collision_mask, exclude_list)
+	var result := get_world_2d().direct_space_state.intersect_ray(query)
+	return result.is_empty()
 #Death
 func _die(is_leap_kill: bool = false, attacker_position: Vector2 = Vector2.ZERO) -> void:
 	if not is_alive:

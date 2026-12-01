@@ -5,9 +5,9 @@ signal voiceline_chosen(index: int)
 
 @export var outer_radius: float = 175.0
 @export var inner_radius: float = 55.0 
-@export var base_color: Color = Color(0.1, 0.1, 0.12, 0.8)
-@export var hightlight_color: Color = Color(0.75, 0.15, 0.15, 0.9)
-@export var border_color: Color = Color(0.9, 0.9, 0.9, 0.4)
+@export var base_color: Color = Color(0.14, 0.03, 0.04, 0.90)
+@export var hightlight_color: Color = Color(0.55, 0.08, 0.09, 0.95)
+@export var border_color: Color = Color(1, 0.25, 0.16, 0.75)
 
 var labels: Array[String] = []
 var hovered_index: int = -1

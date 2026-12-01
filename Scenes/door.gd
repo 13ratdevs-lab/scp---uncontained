@@ -1,4 +1,4 @@
-class_name LightDoor
+class_name Door
 extends StaticBody2D
 
 @export var is_open: bool = false
@@ -7,6 +7,7 @@ extends StaticBody2D
 @export var slide_offset: Vector2 = Vector2(-32, 0)
 @export var open_duration: float = 0.25
 @export var enemies_can_open: bool = true
+@export var open_command: bool = true
 
 var player_in_range: bool = false
 var closed_pos: Vector2
@@ -27,7 +28,7 @@ func _ready() -> void:
 	closed_pos = visual.position
 	interact_zone.body_entered.connect(_on_body_entered)
 	interact_zone.body_exited.connect(_on_body_exited)
-	_apply_door_state(is_open, true)
+	apply_door_state(is_open, true)
 
 func _process(delta: float) -> void:
 	if player_in_range and Input.is_action_just_pressed("interact"):
@@ -36,10 +37,14 @@ func _process(delta: float) -> void:
 			return
 		toggle_door()
 
+func open_door() -> void:
+	if not is_open and not is_locked:
+		apply_door_state(true, false)
+
 func toggle_door() -> void:
-	_apply_door_state(not is_open, false)
+	apply_door_state(not is_open, false)
 	
-func _apply_door_state(open: bool, instant: bool = false) -> void:
+func apply_door_state(open: bool, instant: bool = false) -> void:
 	is_open = open
 	
 	collision_shape_2d.set_deferred("disabled", is_open)
@@ -64,7 +69,7 @@ func _on_body_entered(body: Node2D) -> void:
 		player_in_range = true
 	elif enemies_can_open and not is_locked and not is_open and body.is_in_group("Enemies"):
 		if "is_alive" in body and body.is_alive:
-			_apply_door_state(true, false)
+			apply_door_state(true, false)
 
 func _on_body_exited(body: Node2D) -> void:
 	if body.name == "Player" or body.is_in_group("Player"):
@@ -73,4 +78,4 @@ func _on_body_exited(body: Node2D) -> void:
 		if "is_alive" in body and body.is_alive and "current_state" in body:
 			if body.current_state == body.States.SCARED or body.current_state == body.States.CHASED:
 				if interact_zone.get_overlapping_bodies().is_empty():
-					_apply_door_state(false, false)
+					apply_door_state(false, false)

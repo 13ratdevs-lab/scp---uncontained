@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://ui1h6s284v1u" path="res://scripts/guard.gd" id="1_pv6np"]
 [ext_resource type="PackedScene" uid="uid://15pc65kx4svm" path="res://Scenes/9mm_bullet.tscn" id="2_4w52j"]
-[ext_resource type="Resource" uid="uid://bcrnhdji08hm2" path="res://scripts/d_class_voicebox.tres" id="2_i182m"]
 [ext_resource type="Texture2D" uid="uid://c50kfmu427hye" path="res://assets/images/foundation/guard/Basic Guard Corpses.png" id="3_pv6np"]
 [ext_resource type="Texture2D" uid="uid://0me5fy8bf5dv" path="res://assets/images/foundation/guard/Basic Guard.png" id="4_i182m"]
 [ext_resource type="AudioStream" uid="uid://dc8gavfssk8g3" path="res://assets/audio/BoneSnap Placeholder.wav" id="5_3dqrq"]
@@ -11,6 +10,7 @@
 [ext_resource type="AudioStream" uid="uid://dlpuhxip1hvtk" path="res://assets/audio/CorneredAnimal Hit Placeholder.wav" id="8_x6gfp"]
 [ext_resource type="AudioStream" uid="uid://cf6022i032021" path="res://assets/audio/Ripping sound.wav" id="9_8csyp"]
 [ext_resource type="Shader" uid="uid://3nqrh6jn7ra0" path="res://Scenes/enemies/sonar.gdshader" id="10_d3wqd"]
+[ext_resource type="AudioStream" uid="uid://d1ttkgs7otudj" path="res://assets/audio/Gunshot.wav" id="10_i182m"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pu2lt"]
 light_mode = 2
@@ -113,7 +113,6 @@ script = ExtResource("1_pv6np")
 bullet_scene = ExtResource("2_4w52j")
 faction_group = "Guard"
 armed_dangerous = true
-voicebox_grab = ExtResource("2_i182m")
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=122766621]
@@ -152,6 +151,9 @@ stream = ExtResource("8_x6gfp")
 [node name="Harvest" type="AudioStreamPlayer2D" parent="." unique_id=707603079]
 stream = ExtResource("9_8csyp")
 pitch_scale = 0.62
+
+[node name="Gunshot" type="AudioStreamPlayer2D" parent="." unique_id=1714184532]
+stream = ExtResource("10_i182m")
 
 [node name="Timer" type="Timer" parent="." unique_id=2035643651]
 wait_time = 9.99

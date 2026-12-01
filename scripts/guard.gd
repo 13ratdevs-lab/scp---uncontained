@@ -9,8 +9,7 @@ var can_shoot: bool = true
 var shoot_timer: Timer
 
 @onready var muzzle: Marker2D = $Muzzle
-#GUNSHOT AUDIO BELOW, DO TINNITUS EFFECT ON PLAYER SCRIPT
-#@onready var gunshot_audio: AudioStreamPlayer2D = $Gunshot
+@onready var gunshot: AudioStreamPlayer2D = $Gunshot
 
 func _ready() -> void:
 	armed_dangerous = true
@@ -102,13 +101,13 @@ func has_clear_shot() -> bool:
 func fire_weapon(shoot_dir: Vector2) -> void:
 	if not bullet_scene:
 		return
+	gunshot.play()
 	can_shoot = false
 	shoot_timer.wait_time = fire_cooldown
 	shoot_timer.start()
-	
 	var bullet := bullet_scene.instantiate()
-	bullet.global_position = muzzle.global_position if muzzle else global_position
+	get_tree().current_scene.add_child(bullet)
+	var spawn_pos := muzzle.global_position if (muzzle and muzzle.global_position.distance_to(global_position) < 100) else (global_position + shoot_dir * 24)
+	bullet.global_position = spawn_pos
 	bullet.direction = shoot_dir
 	bullet.rotation = shoot_dir.angle()
-	get_tree().current_scene.add_child(bullet)
-	#gunshot_audio.play()

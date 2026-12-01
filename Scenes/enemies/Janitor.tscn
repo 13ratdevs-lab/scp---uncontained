@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://5xhrbgjbv0c8"]
 
 [ext_resource type="Script" uid="uid://cf0duunt63wbd" path="res://scripts/janitor.gd" id="1_46o4h"]
-[ext_resource type="Texture2D" uid="uid://q2o4fg1q6kpn" path="res://assets/images/player/LarynxBaseline.png" id="2_m03dt"]
 [ext_resource type="Texture2D" uid="uid://c364smi01wqs1" path="res://assets/images/foundation/janitor/Janitor Corpses.png" id="2_ypc8p"]
-[ext_resource type="Script" uid="uid://hj5eg4fr3tuq" path="res://scripts/Voicebox.gd" id="3_jfmkf"]
 [ext_resource type="Texture2D" uid="uid://bf5dmgqar3gu3" path="res://assets/images/foundation/janitor/Janitor basic design.png" id="3_m03dt"]
 [ext_resource type="AudioStream" uid="uid://dc8gavfssk8g3" path="res://assets/audio/BoneSnap Placeholder.wav" id="5_v6ond"]
 [ext_resource type="AudioStream" uid="uid://cikanf3x2hpsx" path="res://assets/audio/Attacking Placeholder.wav" id="6_midly"]
@@ -14,12 +12,6 @@
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_jwqwv"]
 light_mode = 2
-
-[sub_resource type="Resource" id="Resource_bnwpy"]
-script = ExtResource("3_jfmkf")
-voice_name = "Janitor Voicebox"
-icon = ExtResource("2_m03dt")
-metadata/_custom_type_script = "uid://hj5eg4fr3tuq"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jfmkf"]
 atlas = ExtResource("2_ypc8p")
@@ -114,7 +106,6 @@ collision_layer = 2
 collision_mask = 4
 script = ExtResource("1_46o4h")
 faction_group = "Janitor"
-voicebox_grab = SubResource("Resource_bnwpy")
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=122766621]

@@ -2,8 +2,12 @@
 
 [ext_resource type="Script" uid="uid://hj5eg4fr3tuq" path="res://scripts/Voicebox.gd" id="1_78f3i"]
 [ext_resource type="Texture2D" uid="uid://q2o4fg1q6kpn" path="res://assets/images/player/LarynxBaseline.png" id="1_ox6xw"]
+[ext_resource type="AudioStream" uid="uid://cf6022i032021" path="res://assets/audio/Ripping sound.wav" id="3_ox6xw"]
 
 [resource]
 script = ExtResource("1_78f3i")
 icon = ExtResource("1_ox6xw")
+voicelines = Array[AudioStream]([ExtResource("3_ox6xw"), ExtResource("3_ox6xw"), ExtResource("3_ox6xw"), ExtResource("3_ox6xw")])
+voiceline_labels = Array[String](["Open", "Lure", "Clear", "Distract"])
+voiceline_commands = Array[int]([0, 1, 2, 3])
 metadata/_custom_type_script = "uid://hj5eg4fr3tuq"
