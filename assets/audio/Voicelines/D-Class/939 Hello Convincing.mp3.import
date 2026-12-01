@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b2fretnnltap8"
+path="res://.godot/imported/939 Hello Convincing.mp3-aea226131f7aa8694a33b5f470f2d5ee.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/Voicelines/D-Class/939 Hello Convincing.mp3"
+dest_files=["res://.godot/imported/939 Hello Convincing.mp3-aea226131f7aa8694a33b5f470f2d5ee.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

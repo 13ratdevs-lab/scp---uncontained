@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://w66qdyu03chm"]
 
 [ext_resource type="Script" uid="uid://dhyi3x7l2n8gj" path="res://scripts/class_d_placeholder.gd" id="1_jwqwv"]
-[ext_resource type="Resource" uid="uid://bcrnhdji08hm2" path="res://scripts/d_class_voicebox.tres" id="2_ifvac"]
 [ext_resource type="Texture2D" uid="uid://d3rrpygu68vvm" path="res://assets/images/foundation/d-class/D-Class Corpses.png" id="3_830ba"]
 [ext_resource type="Texture2D" uid="uid://cu1mw0cxrd8r6" path="res://assets/images/foundation/d-class/D-Class Basic Design.png" id="4_nbvk5"]
 [ext_resource type="AudioStream" uid="uid://dc8gavfssk8g3" path="res://assets/audio/BoneSnap Placeholder.wav" id="5_ykx3p"]
@@ -109,7 +108,6 @@ script = ExtResource("1_jwqwv")
 hiding_group = null
 faction_group = null
 armed_dangerous = null
-voicebox_grab = ExtResource("2_ifvac")
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=122766621]
